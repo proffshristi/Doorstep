@@ -1,0 +1,413 @@
+/* ============================================
+   Design tokens
+   ============================================ */
+:root {
+    --color-dark: rgba(9, 9, 1, 0.95);
+    --color-dark-solid: #090901;
+    --color-text: #f5f5f5;
+    --color-muted: #a1a1aa;
+    --color-border: #2a2a2a;
+    --color-bg: #0a0a0a;
+    --color-bg-alt: #141414;
+    --color-surface: #161616;
+    --color-accent: #f59e0b;
+    --color-danger: #b91c1c;
+
+    --radius: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+    --transition: 0.2s ease;
+}
+
+/* ============================================
+   Reset & base
+   ============================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+}
+
+/* Sticky footer: page fills at least one screen, content absorbs the slack */
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-content {
+    flex: 1;
+    animation: fadeInUp 0.4s ease both;
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero {
+    position: relative;
+    padding: 120px 24px 130px;
+    text-align: center;
+    overflow: hidden;
+    /* warm glow fading out into the page background */
+    background: radial-gradient(
+        ellipse 70% 60% at 50% 38%,
+        #2e1c09 0%,
+        var(--color-bg) 72%
+    );
+}
+
+/* faint grid, so the empty space reads as designed rather than blank */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    /* fade the grid out towards the edges */
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, #000 20%, transparent 75%);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-accent);
+    background-color: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 999px;
+}
+
+.hero h1 {
+    /* scales with the viewport: never smaller than 40px, never larger than 88px */
+    font-size: clamp(40px, 7vw, 88px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin: 0 0 18px;
+    /* subtle top-to-bottom fade on the headline */
+    background: linear-gradient(180deg, #fff 30%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.65;
+    color: var(--color-muted);
+    margin: 0 auto 34px;
+    max-width: 560px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* ============================================
+   Page sections
+   ============================================ */
+.section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 32px;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: #fff;
+}
+
+.section-link {
+    font-size: 15px;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.section-link:hover {
+    color: #fff;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn,
+.btn-outline,
+.btn-danger {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition),
+        box-shadow var(--transition);
+}
+
+/* light button reads as the primary action on a dark page */
+.btn {
+    background-color: #ffffff;
+    color: #0a0a0a;
+}
+
+.btn:hover {
+    background-color: #e5e5e5;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #3f3f46;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: #0a0a0a;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #991b1b;
+    transform: translateY(-2px);
+}
+
+.btn:active,
+.btn-outline:active,
+.btn-danger:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn:disabled,
+.btn[disabled],
+.btn-outline:disabled,
+.btn-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Keyboard focus ring — visible for tab users, hidden for mouse clicks */
+.btn:focus-visible,
+.btn-outline:focus-visible,
+.btn-danger:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   Hover utilities
+   ============================================ */
+.hover-lift {
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Underline that grows out from the left on hover */
+.hover-underline {
+    position: relative;
+    text-decoration: none;
+}
+
+.hover-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
+.hover-underline:hover::after {
+    transform: scaleX(1);
+}
+
+.hover-zoom {
+    overflow: hidden;
+}
+
+.hover-zoom img {
+    transition: transform 0.35s ease;
+}
+
+.hover-zoom:hover img {
+    transform: scale(1.06);
+}
+
+/* ============================================
+   Keyframes
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.5; }
+}
+
+/* Left-to-right sheen, for skeleton placeholders while data loads */
+@keyframes shimmer {
+    from { background-position: -400px 0; }
+    to   { background-position: 400px 0; }
+}
+
+.fade-in    { animation: fadeIn 0.4s ease both; }
+.fade-in-up { animation: fadeInUp 0.4s ease both; }
+.pulse      { animation: pulse 1.5s ease-in-out infinite; }
+
+/* Spinner: <div className="spinner" /> */
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 40px auto;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-dark-solid);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-bg-alt) 25%,
+        var(--color-border) 50%,
+        var(--color-bg-alt) 75%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: var(--radius);
+}
+
+/* Respect users who ask the OS to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   Custom scrollbar
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 var(--color-bg-alt);
+}
+
+/* Chrome / Safari / Edge */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-alt);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #3f3f46;
+    border-radius: 999px;
+    /* padding effect: track shows through the transparent border */
+    border: 2px solid var(--color-bg-alt);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #52525b;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: #0a0a0a;
+}

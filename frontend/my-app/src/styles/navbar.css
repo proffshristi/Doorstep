@@ -1,0 +1,157 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 32px;
+    background-color: rgba(10, 10, 10, 0.72);
+    /* frosted effect as content scrolls underneath */
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid var(--color-border);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* ---- brand ---- */
+.navbar-brand a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #0a0a0a;
+    background: linear-gradient(140deg, #fff 0%, #d4d4d8 100%);
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+}
+
+.navbar-brand a:hover .navbar-mark {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+/* ---- links ---- */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 15px;
+    color: var(--color-muted);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.navbar-links a:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* NavLink adds .active on the matching route */
+.navbar-links a.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- cart badge ---- */
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0a0a0a;
+    background-color: #fff;
+    border-radius: 999px;
+    animation: fadeIn 0.25s ease both;
+}
+
+/* ---- signed-in user ---- */
+.navbar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0a0a0a;
+    background: linear-gradient(140deg, #fff 0%, #d4d4d8 100%);
+    border-radius: 50%;
+}
+
+/* ---- register call to action ---- */
+.navbar-links a.navbar-cta {
+    color: #0a0a0a;
+    background-color: #fff;
+    font-weight: 600;
+}
+
+.navbar-links a.navbar-cta:hover {
+    background-color: #e5e5e5;
+    transform: translateY(-1px);
+}
+
+/* ---- logout ---- */
+.logout-btn {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--color-muted);
+    background: none;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.logout-btn:hover {
+    color: #f87171;
+    background-color: rgba(248, 113, 113, 0.1);
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px 16px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .navbar-links a,
+    .logout-btn {
+        padding: 7px 11px;
+        font-size: 14px;
+    }
+}

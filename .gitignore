@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# environment — never commit real credentials
+.env
+.env.local
+
+# build output
+build/
+dist/
+
+# logs
+npm-debug.log*
+*.log
+
+# uploads (multer writes here before pushing to cloudinary)
+backend/upload/
+
+# os
+.DS_Store
+
+# create-react-app's own git repo, moved aside during git init
+.git-cra-backup/

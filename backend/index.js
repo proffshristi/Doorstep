@@ -26,8 +26,10 @@ app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 
 
-app.get("/" , (req,res)=>{
-res.send("backend is working!!");
+//health check for uptime monitoring .
+//NOT on "/" — in production that path must fall through to the react app .
+app.get("/api/health" , (req,res)=>{
+    res.json({ status: "ok" });
 })
 
 app.use("/api/auth" , router);
@@ -53,9 +55,10 @@ if(process.env.NODE_ENV === 'production'){
 
 }
 else{
+    //in development the react dev server serves the ui on :3000 ,
+    //so this only ever shows if you open the api port directly
     app.get('/' , (req,res)=>{
-        res.send("App is running in deployemnt mode");
-        
+        res.send("Doorstep API is running in development mode");
     })
 }
 

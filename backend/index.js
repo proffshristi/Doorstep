@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");//importing the database
@@ -14,7 +15,9 @@ connectDB();//using the databse
 const app = express();
 app.use(cors(
     {
-        origin:['http://localhoast:3000' , 'http://127.0.0.3000' , process.env.FRONTEND_URL],
+        //in monolith mode the frontend is served from this same origin ,
+        //so cors only matters for local development
+        origin:['http://localhost:3000' , 'http://127.0.0.1:3000' , process.env.FRONTEND_URL].filter(Boolean),
         
         credentials:true
     }
@@ -36,11 +39,17 @@ app.use("/api/product" , productRouter);
 //server in production 
 
 if(process.env.NODE_ENV === 'production'){
-    app.use(express.static(path.join(_dirname, '../frontend/my-app/build')))
+    const buildPath = path.join(__dirname , '../frontend/my-app/build');
 
-    app.get("*" , (req,res)=>{
-        res.sendFile(path.resolve(-diename , '../fromtend/my-app/build/index.html' ))
-    })
+    //serve the compiled react app
+    app.use(express.static(buildPath));
+
+    //anything that did not match an /api route above is a client-side route ,
+    //so hand it index.html and let react router take over .
+    //(express 5 rejects app.get("*") , a plain middleware does the same job)
+    app.use((req , res)=>{
+        res.sendFile(path.join(buildPath , 'index.html'));
+    });
 
 }
 else{

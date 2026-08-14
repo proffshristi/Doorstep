@@ -15,7 +15,9 @@
     "dev:server": "cd backend && npm run dev",
     "dev:client": "cd frontend/my-app && npm start",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "build": "cd frontend/my-app && npm run build"
+    "build": "cd frontend/my-app && npm run build",
+    "start": "cd backend && node index.js",
+    "render-build": "npm run setup && npm run build"
   },
   "dependencies": {
     "concurrently": "^10.0.4",
